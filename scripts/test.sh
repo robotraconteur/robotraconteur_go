@@ -13,7 +13,8 @@ export GOMAXPROCS=${GOMAXPROCS:-4}
 export GOFLAGS="${GOFLAGS:-} -p=2"
 # generate Go packages for the upstream test service definitions
 scripts/gen_test.sh
-PKGS=${*:-./...}
+# test/ and examples/ are separate modules (go.work), not matched by ./...
+PKGS=${*:-./... ./test/... ./examples/...}
 # -unsafeptr=false: C++ owned memory (RRBaseArray::void_ptr, SWIG handles) is
 # reached through uintptr by design; it is never Go heap memory.
 (cd build/go && ctest --output-on-failure)

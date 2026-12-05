@@ -32,21 +32,21 @@ export PKG_CONFIG_PATH=$GO_DIR/build-mingw/install/lib/pkgconfig PKG_CONFIG_LIBD
 export CC=x86_64-w64-mingw32-gcc-posix CXX=x86_64-w64-mingw32-g++-posix
 export GOFLAGS="${GOFLAGS:-} -p=2"
 
-go vet -unsafeptr=false ./...
-go build ./...
+# test/ and examples/ are separate modules (go.work), not matched by ./...
+PKGS="./... ./test/... ./examples/..."
+go vet -unsafeptr=false $PKGS
+go build $PKGS
 mkdir -p "$OUT" && rm -rf "$OUT"/*.test.exe "$OUT/tests.txt" "$OUT/bin"   # keeps cpp/ (build_mingw.sh)
 # tests.txt: "<binary> <package dir>" per line; run each binary in its package
 # directory, as go test does (scripts/run_windows_tests.sh)
-MOD=$(go list -m)
-for pkg in $(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.ImportPath}}{{end}}' ./...); do
-  rel=${pkg#"$MOD"/}
-  [ "$rel" = "$MOD" ] && rel=.
+for dir in $(go list -f '{{if or .TestGoFiles .XTestGoFiles}}{{.Dir}}{{end}}' $PKGS); do
+  rel=$(realpath --relative-to="$GO_DIR" "$dir")
   name=$(echo "$rel" | tr / _)
-  go test -c -o "$OUT/$name.test.exe" "$pkg"
+  go test -c -o "$OUT/$name.test.exe" "./$rel"
   echo "$name.test.exe $rel" >> "$OUT/tests.txt"
 done
 # example and test programs
-for d in $(go list -f '{{if eq .Name "main"}}{{.Dir}}{{end}}' ./...); do
+for d in $(go list -f '{{if eq .Name "main"}}{{.Dir}}{{end}}' $PKGS); do
   go build -o "$OUT/bin/" "$d"
 done
 ls -la "$OUT" "$OUT/bin"; [ ! -d "$OUT/cpp" ] || ls -la "$OUT/cpp"

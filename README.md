@@ -205,9 +205,14 @@ directory (set `RR_SRC_DIR` to use another one) and is mounted read-only.
 scripts/podman.sh image          # build the dev image (once)
 scripts/podman.sh build          # core + native library + generators into build/install
 RR_TESTING=ON JOBS=1 scripts/podman.sh build   # also the core's C++ test programs (interop tests)
-scripts/podman.sh test           # golden test, go vet, go test ./... (no network)
+scripts/podman.sh test           # golden test, go vet, go test (no network)
 scripts/podman.sh shell 'go test ./examples/...'
 ```
+
+`test/` and `examples/` are separate Go modules, tied to the bindings by
+`go.work`, so they are not published with
+`github.com/robotraconteur/robotraconteur_go`. `./...` from the repository root
+only covers the bindings; use `./... ./test/... ./examples/...` for everything.
 
 - **Build directories.** The core is built in `build/rr` and the native
   library and generator in `build/go`. Both are installed to

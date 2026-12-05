@@ -1,0 +1,12 @@
+// Development workspace: the bindings module plus the test and example
+// modules. test/ and examples/ are separate modules so that they are not part
+// of the published github.com/robotraconteur/robotraconteur_go module (and do
+// not show up on pkg.go.dev). ./... from the root does not cross into them;
+// use ./... ./test/... ./examples/...
+go 1.27
+
+use (
+	.
+	./examples
+	./test
+)
