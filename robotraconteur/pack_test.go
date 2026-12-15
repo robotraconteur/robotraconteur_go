@@ -72,12 +72,12 @@ func (s *testStruct) RRUnpack(elems []*Element) (err error) {
 type testPod struct {
 	A int16
 	B [3]float32
-	E testEnum
+	C int32
 }
 
 func (testPod) RRType() string { return "experimental.gotest.testpod" }
 func (p testPod) RRPackPod() ([]*Element, error) {
-	return []*Element{PackScalar("a", p.A), PackArray("b", p.B[:]), PackEnum("e", p.E)}, nil
+	return []*Element{PackScalar("a", p.A), PackArray("b", p.B[:]), PackScalar("c", p.C)}, nil
 }
 func (p *testPod) RRUnpackPod(elems []*Element) error {
 	get := func(n string) *Element { e, _ := FindElement(elems, n); return e }
@@ -93,7 +93,7 @@ func (p *testPod) RRUnpackPod(elems []*Element) error {
 		return err
 	}
 	copy(p.B[:], b)
-	p.E, err = UnpackEnum[testEnum](get("e"))
+	p.C, err = UnpackScalar[int32](get("c"))
 	return err
 }
 
@@ -181,7 +181,7 @@ func TestPackStructurePodNamedArray(t *testing.T) {
 		M:  map[string]float64{"x": 1, "y": 2},
 		L:  []*testStruct{{D: 2, A: []int32{}, S: "child", P: testPod{A: 1}}},
 		V:  []float64{4, 5},
-		P:  testPod{A: -3, B: [3]float32{1, 2, 3}, E: 2},
+		P:  testPod{A: -3, B: [3]float32{1, 2, 3}, C: 2},
 		NA: testVec3{1, 2, 3},
 	}
 	e, err := PackStructure("s", s)
@@ -201,7 +201,7 @@ func TestPackStructurePodNamedArray(t *testing.T) {
 		t.Errorf("nil structure %v %v", s3, err)
 	}
 	// pod arrays and multidim
-	pods := []testPod{{A: 1}, {A: 2, E: 1}}
+	pods := []testPod{{A: 1}, {A: 2, C: 1}}
 	e, _ = PackPodArray("p", pods)
 	if p2, err := UnpackPodArray[testPod](roundTrip(t, e)); err != nil || !reflect.DeepEqual(pods, p2) {
 		t.Errorf("pod array %v %v", p2, err)

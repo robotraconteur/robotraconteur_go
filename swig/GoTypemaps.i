@@ -83,16 +83,7 @@ namespace RobotRaconteur
 	%typemap(godirectorin, fragment="CopyString") MessageStringPtr, const MessageStringPtr& %{ $result = swigCopyString($input) %}
 }
 
-// boost::string_ref (used by IsStringName and friends) <-> Go string
-namespace boost
-{
-	class string_ref;
-	%typemap(gotype) string_ref, const string_ref& "string"
-	%typemap(imtype) string_ref, const string_ref& "string"
-	%typemap(in) string_ref (std::string temp) %{ temp.assign($input.p, $input.n); $1 = boost::string_ref(temp); %}
-	%typemap(in) const string_ref& (std::string temp, boost::string_ref temp2)
-	%{ temp.assign($input.p, $input.n); temp2 = boost::string_ref(temp); $1 = &temp2; %}
-}
+// boost::string_ref <-> Go string: boost_string_ref.i from the core SWIG directory
 
 %{
 #include <boost/filesystem/path.hpp>

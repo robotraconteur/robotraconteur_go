@@ -53,6 +53,20 @@
 // [CurrentAuthenticatedUser]). [ServerNodeSetup] configures a node to accept
 // connections.
 //
+// # JSON
+//
+// A [JSONCodec], made with [NewJSONCodec], encodes and decodes values as JSON
+// using the Robot Raconteur JSON Encoding Standard. Its setters, such as
+// [JSONCodec.SetIndent] and [JSONCodec.SetUseBase64], set the output format.
+// [EncodeJSON] and [DecodeJSON] encode and decode a value with a codec;
+// [EncodeJSONDocument] and [DecodeJSONDocument] write and read a whole
+// document, whose root states the type. The caller gives the Robot Raconteur
+// type of the value as a type string, with named types fully qualified, for
+// example "double[]" or "experimental.my_service.MyStruct". Values are packed
+// with [CodecFor], or with an explicit codec using the With variants, as for a
+// property. Named types must be registered with the node; a codec made with
+// [NewJSONCodecForClient] also finds those its client pulled.
+//
 // # Errors
 //
 // Failures are returned as error values. Robot Raconteur errors are *[Error]

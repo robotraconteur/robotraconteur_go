@@ -17,6 +17,12 @@ try {
 RRGO_CATCH_ALL
 %}
 
+// A call that throws returns a zero _gostring_, whose data pointer is nil and
+// which swigCopyString cannot copy: return "" for it, and let the caller take
+// the pending error.
+%typemap(goout, fragment="CopyString") std::string, const std::string&
+%{ if *(*uintptr)(unsafe.Pointer(&$1)) == 0 { $result = "" } else { $result = swigCopyString($1) } %}
+
 // Accessors for the pending error slot. These must not themselves use the
 // %exception wrapper (they cannot fail).
 %exception rrgo_take_error;

@@ -25,6 +25,7 @@ using namespace std;
 // CommonInclude.i equivalent (it includes boost_shared_ptr.i, which SWIG Go lacks)
 %include "go_shared_ptr.i"
 %include <std_string.i>
+%include "boost_string_ref.i"
 %include <std_vector.i>
 %include <std_map.i>
 %include <stdint.i>
@@ -91,6 +92,7 @@ using namespace std;
 
 %nodefaultctor RobotRaconteur::RobotRaconteurNode;
 %include "RobotRaconteurNode.i"
+%include "Json.i"
 %include "NodeSetup.i"
 %include "BroadcastDownsampler.i"
 
