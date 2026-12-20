@@ -781,6 +781,12 @@ return boost::dynamic_pointer_cast<RobotRaconteur::MemoryDefinition>(t);
 
 };
 
+
+namespace RobotRaconteur
+{
+typedef std::string Utf8String;
+}
+
 SWIGINTERN std::vector< boost::intrusive_ptr< RobotRaconteur::MessageEntry > >::const_reference std_vector_Sl_boost_intrusive_ptr_Sl_RobotRaconteur_MessageEntry_Sg__Sg__get(std::vector< boost::intrusive_ptr< RobotRaconteur::MessageEntry > > *self,int i){
                 int size = int(self->size());
                 if (i>=0 && i<size)
@@ -823,6 +829,7 @@ public:
 	{
 		return boost::dynamic_pointer_cast<MessageElementNestedElementList>(m);
 	}
+
 
 
 
@@ -47186,6 +47193,41 @@ bool _wrap_WrappedJsonCodec_GetEmbedServiceDefinitions_robotraconteurswig_c5c22f
   
   try {
     result = (bool)((RobotRaconteur::JsonCodec const *)arg1)->GetEmbedServiceDefinitions();
+  }
+  RRGO_CATCH_ALL
+  
+  _swig_go_result = result; 
+  return _swig_go_result;
+}
+
+
+void _wrap_WrappedJsonCodec_SetUseEmbeddedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(RobotRaconteur::JsonCodec *_swig_go_0, bool _swig_go_1) {
+  RobotRaconteur::JsonCodec *arg1 = (RobotRaconteur::JsonCodec *) 0 ;
+  bool arg2 ;
+  
+  arg1 = *(RobotRaconteur::JsonCodec **)&_swig_go_0; 
+  arg2 = (bool)_swig_go_1; 
+  
+  
+  try {
+    (arg1)->SetUseEmbeddedServiceDefinitions(arg2);
+  }
+  RRGO_CATCH_ALL
+  
+  
+}
+
+
+bool _wrap_WrappedJsonCodec_GetUseEmbeddedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(RobotRaconteur::JsonCodec *_swig_go_0) {
+  RobotRaconteur::JsonCodec *arg1 = (RobotRaconteur::JsonCodec *) 0 ;
+  bool result;
+  bool _swig_go_result;
+  
+  arg1 = *(RobotRaconteur::JsonCodec **)&_swig_go_0; 
+  
+  
+  try {
+    result = (bool)((RobotRaconteur::JsonCodec const *)arg1)->GetUseEmbeddedServiceDefinitions();
   }
   RRGO_CATCH_ALL
   

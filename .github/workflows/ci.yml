@@ -11,12 +11,10 @@ permissions:
   contents: read
 
 env:
-  # Robot Raconteur core: the json-swig branch of johnwason/robotraconteur, which adds Json.i and
-  # boost_string_ref.i to the core SWIG files, on master after release 1.3.2 with the JSON codec (and the
-  # MinGW-w64 support of #497 needed by the Windows builds). Move back to robotraconteur/robotraconteur
-  # once that branch is merged.
-  RR_REPO: johnwason/robotraconteur
-  RR_REF: 578483c8f09d6c269876ff3359dda4ca24ce088e
+  # Robot Raconteur core: release 1.4.0, which has the JSON codec and its SWIG files (and the
+  # MinGW-w64 support of #497 needed by the Windows builds).
+  RR_REPO: robotraconteur/robotraconteur
+  RR_REF: e1e423a4ccebfba22c4548763ca777ccdda6314e
 
 jobs:
   linux:
@@ -123,7 +121,7 @@ jobs:
           cat > go.mod <<EOF
           module example.com/reynard
           go 1.27
-          require github.com/robotraconteur/robotraconteur_go v0.1.2
+          require github.com/robotraconteur/robotraconteur_go v0.2.0
           replace github.com/robotraconteur/robotraconteur_go => ../robotraconteur_go
           EOF
           sed -i 's#github.com/robotraconteur/robotraconteur_go/examples/reynard_the_robot#example.com/reynard#g' \
@@ -132,7 +130,7 @@ jobs:
           go vet ./...
           go test -count=1 ./...
 
-  # The Windows user build from the README: MSYS2 MINGW64, scripts/build_native.sh,
+  # The Windows user build from the README: MSYS2 UCRT64, scripts/build_native.sh,
   # then a separate module and the repository's own tests, all built natively.
   windows-user-build:
     runs-on: windows-2022
@@ -152,16 +150,16 @@ jobs:
           path: robotraconteur
       - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             git
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-pkgconf
-            mingw-w64-x86_64-boost
-            mingw-w64-x86_64-go
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-go
       - name: Build and install the native libraries
         run: |
           go version
@@ -178,7 +176,7 @@ jobs:
           cat > go.mod <<EOF
           module example.com/reynard
           go 1.27
-          require github.com/robotraconteur/robotraconteur_go v0.1.2
+          require github.com/robotraconteur/robotraconteur_go v0.2.0
           replace github.com/robotraconteur/robotraconteur_go => ../robotraconteur_go
           EOF
           sed -i 's#github.com/robotraconteur/robotraconteur_go/examples/reynard_the_robot#example.com/reynard#g' \
