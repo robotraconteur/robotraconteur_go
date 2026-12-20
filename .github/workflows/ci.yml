@@ -130,7 +130,7 @@ jobs:
           go vet ./...
           go test -count=1 ./...
 
-  # The Windows user build from the README: MSYS2 MINGW64, scripts/build_native.sh,
+  # The Windows user build from the README: MSYS2 UCRT64, scripts/build_native.sh,
   # then a separate module and the repository's own tests, all built natively.
   windows-user-build:
     runs-on: windows-2022
@@ -150,16 +150,16 @@ jobs:
           path: robotraconteur
       - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
             git
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-pkgconf
-            mingw-w64-x86_64-boost
-            mingw-w64-x86_64-go
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-go
       - name: Build and install the native libraries
         run: |
           go version

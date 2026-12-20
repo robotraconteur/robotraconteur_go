@@ -179,11 +179,13 @@ supports MinGW-w64 from
 on, which is in release 1.3.1 and later (1.3.0 does not have it). The build
 script's default core commit includes it.
 
-Native build with [MSYS2](https://www.msys2.org) (in the "MSYS2 MINGW64" shell):
+Native build with [MSYS2](https://www.msys2.org) (in the "MSYS2 UCRT64" shell;
+MSYS2 no longer publishes Boost for MINGW64):
 
 ```sh
-pacman -S --needed git mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja \
-  mingw-w64-x86_64-pkgconf mingw-w64-x86_64-boost mingw-w64-x86_64-go
+pacman -S --needed git mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake \
+  mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-boost \
+  mingw-w64-ucrt-x86_64-go
 scripts/build_native.sh ~/robotraconteur-go
 export PKG_CONFIG_PATH=$HOME/robotraconteur-go/lib/pkgconfig
 go build ./...
@@ -191,8 +193,8 @@ go build ./...
 
 On Windows the script links Boost statically (`Boost_USE_STATIC_LIBS`).
 CI cross-builds for Windows from Linux (below) and runs the tests on a
-Windows runner. The native MSYS2 path above follows the same steps, but CI
-does not run it.
+Windows runner. CI also runs the native MSYS2 path above, in the
+`windows-user-build` job.
 
 ### Developing the bindings
 
