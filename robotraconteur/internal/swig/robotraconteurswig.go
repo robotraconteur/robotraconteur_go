@@ -3156,6 +3156,8 @@ extern void _wrap_WrappedJsonCodec_SetIndent_robotraconteurswig_c5c22f970bcf6f1f
 extern int _wrap_WrappedJsonCodec_GetIndent_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1);
 extern void _wrap_WrappedJsonCodec_SetEmbedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1, _Bool arg2);
 extern _Bool _wrap_WrappedJsonCodec_GetEmbedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1);
+extern void _wrap_WrappedJsonCodec_SetUseEmbeddedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1, _Bool arg2);
+extern _Bool _wrap_WrappedJsonCodec_GetUseEmbeddedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1);
 extern swig_type_683 _wrap_WrappedJsonCodec_EncodeDocument_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1, uintptr_t arg2, swig_type_684 arg3);
 extern swig_type_685 _wrap_WrappedJsonCodec_EncodeValue_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1, uintptr_t arg2, swig_type_686 arg3);
 extern uintptr_t _wrap_WrappedJsonCodec_DecodeValue__SWIG_0_robotraconteurswig_c5c22f970bcf6f1f(uintptr_t arg1, swig_type_687 arg2, swig_type_688 arg3, swig_type_689 arg4);
@@ -29864,6 +29866,19 @@ func (arg1 SwigcptrWrappedJsonCodec) GetEmbedServiceDefinitions() (_swig_ret boo
 	return swig_r
 }
 
+func (arg1 SwigcptrWrappedJsonCodec) SetUseEmbeddedServiceDefinitions(arg2 bool) {
+	_swig_i_0 := arg1
+	_swig_i_1 := arg2
+	C._wrap_WrappedJsonCodec_SetUseEmbeddedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(C.uintptr_t(_swig_i_0), C._Bool(_swig_i_1))
+}
+
+func (arg1 SwigcptrWrappedJsonCodec) GetUseEmbeddedServiceDefinitions() (_swig_ret bool) {
+	var swig_r bool
+	_swig_i_0 := arg1
+	swig_r = (bool)(C._wrap_WrappedJsonCodec_GetUseEmbeddedServiceDefinitions_robotraconteurswig_c5c22f970bcf6f1f(C.uintptr_t(_swig_i_0)))
+	return swig_r
+}
+
 func (arg1 SwigcptrWrappedJsonCodec) EncodeDocument(arg2 Boost_intrusive_ptr_Sl_RobotRaconteur_MessageElement_Sg_, arg3 string) (_swig_ret string) {
 	var swig_r string
 	_swig_i_0 := arg1
@@ -30065,6 +30080,8 @@ type WrappedJsonCodec interface {
 	GetIndent() (_swig_ret int32)
 	SetEmbedServiceDefinitions(arg2 bool)
 	GetEmbedServiceDefinitions() (_swig_ret bool)
+	SetUseEmbeddedServiceDefinitions(arg2 bool)
+	GetUseEmbeddedServiceDefinitions() (_swig_ret bool)
 	EncodeDocument(arg2 Boost_intrusive_ptr_Sl_RobotRaconteur_MessageElement_Sg_, arg3 string) (_swig_ret string)
 	EncodeValue(arg2 Boost_intrusive_ptr_Sl_RobotRaconteur_MessageElement_Sg_, arg3 string) (_swig_ret string)
 	DecodeValue(a ...interface{}) Boost_intrusive_ptr_Sl_RobotRaconteur_MessageElement_Sg_
